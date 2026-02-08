@@ -1,0 +1,231 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="fr"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;title&gt;Denis Bauquier : le Jeu des peintres&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">body { font-family: Arial, sans-serif; text-align: center; }</p>
+<p class="p1">.grid { display: inline-grid; grid-template-columns: repeat(5, 60px); gap: 5px; margin-top: 20px; }</p>
+<p class="p1">.cell { width: 60px; height: 60px; border: 1px solid #333; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: bold; font-size: 14px; background-color: #f0f0f0; text-align: center; box-sizing: border-box; }</p>
+<p class="p1">.Ciel { background-color: #87ceeb; color: white; }</p>
+<p class="p1">.Oiseau { background-color: #ffa500; color: white; }</p>
+<p class="p1">.Sapin { background-color: #228B22; color: white; }</p>
+<p class="p1">.Fontaine { background-color: #00CED1; color: white; }</p>
+<p class="p1">.Maison { background-color: #FFD700; color: black; }</p>
+<p class="p1">.Eglise { background-color: #800080; color: white; }</p>
+<p class="p1">.Arbre { background-color: #006400; color: white; }</p>
+<p class="p1">.Lac { background-color: #1E90FF; color: white; }</p>
+<p class="p1">.Pont { background-color: #A52A2A; color: white; }</p>
+<p class="p1">select, button, input { margin-top: 10px; padding: 5px; font-size: 14px; }</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h1&gt;Denis Bauquier : le Jeu des peintres&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;label for="playerCount"&gt;Nombre de joueurs :&lt;/label&gt;</p>
+<p class="p1">&lt;select id="playerCount"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="2"&gt;2&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="3"&gt;3&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="4"&gt;4&lt;/option&gt;</p>
+<p class="p1">&lt;/select&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="playerInputs"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;br&gt;</p>
+<p class="p1">&lt;label for="elementSelect"&gt;Choisir un élément :&lt;/label&gt;</p>
+<p class="p1">&lt;select id="elementSelect"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="Ciel"&gt;Ciel&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="Oiseau"&gt;Oiseau&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="Sapin"&gt;Sapin&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="Fontaine"&gt;Fontaine&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="Maison"&gt;Maison&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="Eglise"&gt;Eglise&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="Arbre"&gt;Arbre&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="Lac"&gt;Lac&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="Pont"&gt;Pont&lt;/option&gt;</p>
+<p class="p1">&lt;/select&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;select id="subtypeSelect" style="display:none;"&gt;&lt;/select&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="grid" id="grid"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;button onclick="calculateScore()"&gt;Calculer le score&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="resetGrid()"&gt;Réinitialiser&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h2 id="score"&gt;Scores : &lt;/h2&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">const rows=5, cols=5;</p>
+<p class="p1">let playerCount=2;</p>
+<p class="p1">let gridData = Array.from({length: rows},()=&gt;Array(cols).fill(null));</p>
+<p class="p2"><br></p>
+<p class="p1">const gridElement=document.getElementById('grid');</p>
+<p class="p1">const elementSelect=document.getElementById('elementSelect');</p>
+<p class="p1">const subtypeSelect=document.getElementById('subtypeSelect');</p>
+<p class="p1">const playerCountSelect=document.getElementById('playerCount');</p>
+<p class="p1">const playerInputs=document.getElementById('playerInputs');</p>
+<p class="p2"><br></p>
+<p class="p1">function updatePlayerInputs(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>playerInputs.innerHTML='';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=1;i&lt;=playerCount;i++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const div=document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>div.innerHTML=`Joueur ${i} - Nombre de personnages : &lt;input type="number" min="0" value="0" id="p${i}"&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>playerInputs.appendChild(div);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">playerCountSelect.addEventListener('change',()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>playerCount=parseInt(playerCountSelect.value);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updatePlayerInputs();</p>
+<p class="p1">});</p>
+<p class="p1">updatePlayerInputs();</p>
+<p class="p2"><br></p>
+<p class="p1">// gestion sous-type pour Maison ou Arbre</p>
+<p class="p1">elementSelect.addEventListener('change',()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const val=elementSelect.value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>subtypeSelect.style.display='none';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>subtypeSelect.innerHTML='';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(val==='Maison'){ ['2','3','4','5'].forEach(v=&gt;{ const o=document.createElement('option'); o.value=v; o.text=v; subtypeSelect.appendChild(o); }); subtypeSelect.style.display='inline'; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if(val==='Arbre'){ ['A1','A2','A3','A4'].forEach(v=&gt;{ const o=document.createElement('option'); o.value=v; o.text=v; subtypeSelect.appendChild(o); }); subtypeSelect.style.display='inline'; }</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">for(let r=0;r&lt;rows;r++){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let c=0;c&lt;cols;c++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const cell=document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cell.classList.add('cell');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cell.dataset.row=r;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cell.dataset.col=c;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cell.addEventListener('click',()=&gt;placeElement(r,c,cell));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gridElement.appendChild(cell);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function placeElement(r,c,cell){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const type=elementSelect.value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const subtype=subtypeSelect.style.display==='inline'?subtypeSelect.value:null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(gridData[r][c] &amp;&amp; gridData[r][c].type===type &amp;&amp; gridData[r][c].subtype===subtype){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gridData[r][c]=null; cell.className='cell'; cell.innerText='';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gridData[r][c]={type,subtype};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cell.className='cell '+type;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cell.innerText=subtype?subtype:type[0];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function resetGrid(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gridData = Array.from({length: rows},()=&gt;Array(cols).fill(null));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const cells=document.querySelectorAll('.cell');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cells.forEach(cell=&gt;{cell.className='cell'; cell.innerText='';});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updatePlayerInputs();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('score').innerText="Scores : ";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function getGroups(targetType){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let visited=Array.from({length: rows},()=&gt;Array(cols).fill(false));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let groups=[];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let r=0;r&lt;rows;r++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for(let c=0;c&lt;cols;c++){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!visited[r][c] &amp;&amp; gridData[r][c] &amp;&amp; gridData[r][c].type===targetType){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let group=[], stack=[[r,c]];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>while(stack.length){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [rr,cc]=stack.pop();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(rr&lt;0||rr&gt;=rows||cc&lt;0||cc&gt;=cols) continue;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(visited[rr][cc]) continue;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(!gridData[rr][cc] || gridData[rr][cc].type!==targetType) continue;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>visited[rr][cc]=true;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>group.push([rr,cc]);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>stack.push([rr-1,cc],[rr+1,cc],[rr,cc-1],[rr,cc+1]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>groups.push(group);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return groups;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function calculateScore(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let scores={}; for(let i=1;i&lt;=playerCount;i++) scores['J'+i]=0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- Ciel ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let highestRow=rows;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let r=0;r&lt;rows;r++){for(let c=0;c&lt;cols;c++){ if(gridData[r][c] &amp;&amp; gridData[r][c].type==='Ciel' &amp;&amp; r&lt;highestRow) highestRow=r; }}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let r=0;r&lt;rows;r++){for(let c=0;c&lt;cols;c++){ if(gridData[r][c] &amp;&amp; gridData[r][c].type==='Ciel' &amp;&amp; r===highestRow) scores['J1']+=3; }}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let bonusApplied=false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>outer: for(let r=0;r&lt;rows;r++){for(let c=0;c&lt;cols;c++){ if(gridData[r][c] &amp;&amp; gridData[r][c].type==='Ciel'){ if(c&lt;cols-1 &amp;&amp; gridData[r][c+1] &amp;&amp; gridData[r][c+1].type==='Ciel'){bonusApplied=true; break outer;} if(r&lt;rows-1 &amp;&amp; gridData[r+1][c] &amp;&amp; gridData[r+1][c].type==='Ciel'){bonusApplied=true; break outer;}}}}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(bonusApplied) scores['J1']+=3;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- Oiseau ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let r=0;r&lt;rows;r++){for(let c=0;c&lt;cols;c++){ if(gridData[r][c] &amp;&amp; gridData[r][c].type==='Oiseau'){ let connected=false; if(r&gt;0 &amp;&amp; gridData[r-1][c] &amp;&amp; gridData[r-1][c].type==='Ciel') connected=true; if(r&lt;rows-1 &amp;&amp; gridData[r+1][c] &amp;&amp; gridData[r+1][c].type==='Ciel') connected=true; if(c&gt;0 &amp;&amp; gridData[r][c-1] &amp;&amp; gridData[r][c-1].type==='Ciel') connected=true; if(c&lt;cols-1 &amp;&amp; gridData[r][c+1] &amp;&amp; gridData[r][c+1].type==='Ciel') connected=true; scores['J1']+=connected?4:-4; } }}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- Sapin ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let r=0;r&lt;rows;r++){for(let c=0;c&lt;cols;c++){ if(gridData[r][c] &amp;&amp; gridData[r][c].type==='Sapin'){ for(let rr=r+1;rr&lt;rows;rr++){ if(gridData[rr][c]) scores['J1']+=2; } } }}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- Fontaine ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let fountainCount=0; for(let r=0;r&lt;rows;r++){for(let c=0;c&lt;cols;c++){ if(gridData[r][c] &amp;&amp; gridData[r][c].type==='Fontaine') fountainCount++; }}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(fountainCount===1) scores['J1']-=3;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if(fountainCount===2) scores['J1']+=8;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if(fountainCount&gt;=3) scores['J1']-=5;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- Maison ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let r=0;r&lt;rows;r++){for(let c=0;c&lt;cols;c++){ if(gridData[r][c] &amp;&amp; gridData[r][c].type==='Maison'){ scores['J1']+=parseInt(gridData[r][c].subtype||0); } }}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- Eglise ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let r=0;r&lt;rows;r++){for(let c=0;c&lt;cols;c++){ if(gridData[r][c] &amp;&amp; gridData[r][c].type==='Eglise'){ let count=0; for(let dr=-1;dr&lt;=1;dr++){ for(let dc=-1;dc&lt;=1;dc++){ if(dr===0&amp;&amp;dc===0) continue; let rr=r+dr,cc=c+dc; if(rr&gt;=0&amp;&amp;rr&lt;rows&amp;&amp;cc&gt;=0&amp;&amp;cc&lt;cols){ if(gridData[rr][cc] &amp;&amp; gridData[rr][cc].type==='Maison') count++; }}} scores['J1']+=3*count; } }}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- Arbre ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const arbreGroups=getGroups('Arbre'); if(arbreGroups.length&gt;0){ let maxGroup=arbreGroups.reduce((a,b)=&gt;a.length&gt;=b.length?a:b); scores['J1']+=2*maxGroup.length; let types=new Set(); maxGroup.forEach(([r,c])=&gt;types.add(gridData[r][c].subtype)); if(types.size===2) scores['J1']+=3; else if(types.size===3) scores['J1']+=7; else if(types.size===4) scores['J1']+=12; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- Lac ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const lacGroups=getGroups('Lac'); if(lacGroups.length&gt;0){ let maxLac=lacGroups.reduce((a,b)=&gt;a.length&gt;=b.length?a:b); scores['J1']+=3*maxLac.length; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- Pont ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let r=0;r&lt;rows;r++){for(let c=0;c&lt;cols;c++){ if(gridData[r][c] &amp;&amp; gridData[r][c].type==='Pont'){ for(let dr=-1;dr&lt;=1;dr++){for(let dc=-1;dc&lt;=1;dc++){ if(dr===0&amp;&amp;dc===0) continue; let rr=r+dr,cc=c+dc; if(rr&gt;=0&amp;&amp;rr&lt;rows&amp;&amp;cc&gt;=0&amp;&amp;cc&lt;cols){ }}}}}}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- Personnage depuis saisie joueur ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let playerCounts={};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=1;i&lt;=playerCount;i++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>playerCounts['J'+i]=parseInt(document.getElementById('p'+i).value||0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(playerCount===2){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const [p1,p2]=Object.values(playerCounts);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(p1&gt;p2) scores['J1']+=p1-p2;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if(p2&gt;p1) scores['J2']+=p2-p1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const counts=Object.values(playerCounts);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const maxCount=Math.max(...counts);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const minCount=Math.min(...counts);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for(let i=1;i&lt;=playerCount;i++){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const key='J'+i;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(playerCounts[key]===maxCount) scores[key]+=9;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(playerCounts[key]===minCount) scores[key]-=5;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let text="Scores : ";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=1;i&lt;=playerCount;i++) text+=`J${i}: ${scores['J'+i]} `;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('score').innerText=text;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
